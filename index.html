@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXEFIT Premium Gym</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #000;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .hero-bg {
+      background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-10px);
+      transition: 0.4s ease;
+    }
+  </style>
+</head>
+<body class="text-white transition-all duration-500" id="body">
+
+  <!-- Loader -->
+  <div id="loader" class="fixed inset-0 bg-black flex items-center justify-center z-[9999]">
+    <div class="border-4 border-yellow-400 border-t-transparent rounded-full w-20 h-20 animate-spin"></div>
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-lg border-b border-yellow-500/20 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-3xl font-bold text-yellow-400 tracking-widest">LUXEFIT</h1>
+
+      <div class="hidden md:flex gap-8 uppercase text-sm items-center">
+        <a href="#home" class="hover:text-yellow-400">Home</a>
+        <a href="#about" class="hover:text-yellow-400">About</a>
+        <a href="#plans" class="hover:text-yellow-400">Plans</a>
+        <a href="#trainers" class="hover:text-yellow-400">Trainers</a>
+        <a href="#contact" class="hover:text-yellow-400">Contact</a>
+        <button onclick="toggleTheme()" class="bg-white text-black px-4 py-2 rounded-full font-bold">
+          Theme
+        </button>
+        <button onclick="toggleMusic()" class="bg-yellow-400 text-black px-4 py-2 rounded-full font-bold">
+          Music
+        </button>
+      </div>
+
+      <button onclick="joinNow()" class="bg-yellow-400 text-black px-5 py-2 rounded-full font-bold hover:scale-105 duration-300">
+        Join Now
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero-bg h-screen flex items-center justify-center text-center px-6">
+    <div>
+      <h2 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+        Train Like <span class="text-yellow-400">Royalty</span>
+      </h2>
+
+      <p class="text-gray-300 text-lg md:text-2xl max-w-3xl mx-auto mb-10">
+        Elite luxury gym experience with world-class trainers, premium equipment and VIP recovery lounges.
+      </p>
+
+      <div class="flex flex-col md:flex-row gap-5 justify-center">
+        <button onclick="explorePlans()" class="bg-yellow-400 text-black px-8 py-4 rounded-full font-bold hover:scale-105 duration-300">
+          Explore Membership
+        </button>
+
+        <button onclick="virtualTour()" class="border border-yellow-400 px-8 py-4 rounded-full hover:bg-yellow-400 hover:text-black duration-300">
+          Virtual Tour
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-24 px-6 bg-zinc-950">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+      <img
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1974&auto=format&fit=crop"
+        class="rounded-3xl shadow-2xl h-[500px] w-full object-cover"
+      />
+
+      <div>
+        <h3 class="text-5xl font-bold text-yellow-400 mb-6">
+          The Ultimate Fitness Club
+        </h3>
+
+        <p class="text-gray-300 text-lg leading-8 mb-8">
+          Experience elite-level fitness in a luxurious environment designed for champions. Personalized coaching, spa recovery and modern architecture.
+        </p>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div class="bg-black border border-yellow-500/20 rounded-2xl p-6">
+            <h4 class="text-yellow-400 text-3xl font-bold">24/7</h4>
+            <p class="text-gray-400 mt-2">VIP Access</p>
+          </div>
+
+          <div class="bg-black border border-yellow-500/20 rounded-2xl p-6">
+            <h4 class="text-yellow-400 text-3xl font-bold">15+</h4>
+            <p class="text-gray-400 mt-2">Elite Trainers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities -->
+  <section class="py-24 px-6 bg-black">
+    <div class="max-w-7xl mx-auto text-center">
+      <h3 class="text-5xl font-bold text-yellow-400 mb-16">
+        Premium Facilities
+      </h3>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-zinc-950 rounded-3xl overflow-hidden border border-yellow-500/20 card-hover">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=2070&auto=format&fit=crop" class="h-72 w-full object-cover">
+          <div class="p-8">
+            <h4 class="text-2xl font-bold mb-4">Luxury Equipment</h4>
+            <button onclick="showMessage('Luxury Equipment Details Opened')" class="bg-yellow-400 text-black px-6 py-3 rounded-full font-semibold">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-zinc-950 rounded-3xl overflow-hidden border border-yellow-500/20 card-hover">
+          <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=2070&auto=format&fit=crop" class="h-72 w-full object-cover">
+          <div class="p-8">
+            <h4 class="text-2xl font-bold mb-4">Spa & Recovery</h4>
+            <button onclick="showMessage('Spa Details Opened')" class="bg-yellow-400 text-black px-6 py-3 rounded-full font-semibold">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-zinc-950 rounded-3xl overflow-hidden border border-yellow-500/20 card-hover">
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1974&auto=format&fit=crop" class="h-72 w-full object-cover">
+          <div class="p-8">
+            <h4 class="text-2xl font-bold mb-4">Private Coaching</h4>
+            <button onclick="showMessage('Coaching Details Opened')" class="bg-yellow-400 text-black px-6 py-3 rounded-full font-semibold">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section id="plans" class="py-24 px-6 bg-zinc-950">
+    <div class="max-w-7xl mx-auto text-center">
+      <h3 class="text-5xl font-bold text-yellow-400 mb-16">
+        Membership Plans
+      </h3>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-black border border-yellow-500/20 rounded-3xl p-10 card-hover">
+          <h4 class="text-3xl font-bold mb-4">Elite Membership</h4>
+          <p class="text-yellow-400 text-4xl font-extrabold mb-8">€199/month</p>
+          <ul class="space-y-4 text-gray-300 mb-10">
+            <li>✓ 24/7 Access</li>
+            <li>✓ Personal Trainer</li>
+            <li>✓ Spa Access</li>
+          </ul>
+          <button onclick="choosePlan('Elite Membership')" class="w-full bg-yellow-400 text-black py-4 rounded-full font-bold hover:scale-105 duration-300">
+            Choose Plan
+          </button>
+        </div>
+
+        <div class="bg-black border border-yellow-500/20 rounded-3xl p-10 card-hover">
+          <h4 class="text-3xl font-bold mb-4">Black Card</h4>
+          <p class="text-yellow-400 text-4xl font-extrabold mb-8">€349/month</p>
+          <ul class="space-y-4 text-gray-300 mb-10">
+            <li>✓ Private Lounge</li>
+            <li>✓ Nutrition Expert</li>
+            <li>✓ Priority Support</li>
+          </ul>
+          <button onclick="choosePlan('Black Card')" class="w-full bg-yellow-400 text-black py-4 rounded-full font-bold hover:scale-105 duration-300">
+            Choose Plan
+          </button>
+        </div>
+
+        <div class="bg-black border border-yellow-500/20 rounded-3xl p-10 card-hover">
+          <h4 class="text-3xl font-bold mb-4">Champion Pro</h4>
+          <p class="text-yellow-400 text-4xl font-extrabold mb-8">€599/month</p>
+          <ul class="space-y-4 text-gray-300 mb-10">
+            <li>✓ Celebrity Coach</li>
+            <li>✓ Recovery Suite</li>
+            <li>✓ VIP Lounge</li>
+          </ul>
+          <button onclick="choosePlan('Champion Pro')" class="w-full bg-yellow-400 text-black py-4 rounded-full font-bold hover:scale-105 duration-300">
+            Choose Plan
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Trainers -->
+  <section id="trainers" class="py-24 px-6 bg-black">
+    <div class="max-w-7xl mx-auto text-center">
+      <h3 class="text-5xl font-bold text-yellow-400 mb-16">
+        Elite Coaches
+      </h3>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-zinc-950 border border-yellow-500/20 rounded-3xl overflow-hidden card-hover">
+          <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1974&auto=format&fit=crop" class="h-80 w-full object-cover">
+          <div class="p-8">
+            <h4 class="text-2xl font-bold">Marcus Elite</h4>
+            <p class="text-gray-400 mt-2">Strength Coach</p>
+            <button onclick="bookSession('Marcus Elite')" class="mt-6 bg-yellow-400 text-black px-6 py-3 rounded-full font-semibold">
+              Book Session
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-zinc-950 border border-yellow-500/20 rounded-3xl overflow-hidden card-hover">
+          <img src="https://images.unsplash.com/photo-1549476464-37392f717541?q=80&w=1974&auto=format&fit=crop" class="h-80 w-full object-cover">
+          <div class="p-8">
+            <h4 class="text-2xl font-bold">Sophia Blaze</h4>
+            <p class="text-gray-400 mt-2">Fitness Expert</p>
+            <button onclick="bookSession('Sophia Blaze')" class="mt-6 bg-yellow-400 text-black px-6 py-3 rounded-full font-semibold">
+              Book Session
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-zinc-950 border border-yellow-500/20 rounded-3xl overflow-hidden card-hover">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop" class="h-80 w-full object-cover">
+          <div class="p-8">
+            <h4 class="text-2xl font-bold">Daniel King</h4>
+            <p class="text-gray-400 mt-2">Nutrition Coach</p>
+            <button onclick="bookSession('Daniel King')" class="mt-6 bg-yellow-400 text-black px-6 py-3 rounded-full font-semibold">
+              Book Session
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BMI Calculator -->
+  <section class="py-24 px-6 bg-black">
+    <div class="max-w-3xl mx-auto bg-zinc-950 border border-yellow-500/20 rounded-3xl p-10 text-center">
+      <h3 class="text-4xl font-bold text-yellow-400 mb-8">BMI Calculator</h3>
+      <input id="weight" type="number" placeholder="Weight (kg)" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+      <input id="height" type="number" placeholder="Height (cm)" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+      <button onclick="calculateBMI()" class="bg-yellow-400 text-black px-8 py-4 rounded-full font-bold">
+        Calculate BMI
+      </button>
+      <p id="bmiResult" class="mt-6 text-2xl font-bold text-yellow-400"></p>
+    </div>
+  </section>
+
+  <!-- Workout Tracker -->
+  <section class="py-24 px-6 bg-zinc-950">
+    <div class="max-w-4xl mx-auto text-center">
+      <h3 class="text-5xl font-bold text-yellow-400 mb-10">Workout Tracker</h3>
+      <div class="bg-black border border-yellow-500/20 rounded-3xl p-10">
+        <input id="workoutInput" type="text" placeholder="Enter Workout" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+        <button onclick="addWorkout()" class="bg-yellow-400 text-black px-8 py-4 rounded-full font-bold mb-5">
+          Add Workout
+        </button>
+        <ul id="workoutList" class="space-y-4 text-left"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Trainer -->
+  <section class="py-24 px-6 bg-black">
+    <div class="max-w-4xl mx-auto text-center bg-zinc-950 border border-yellow-500/20 rounded-3xl p-10">
+      <h3 class="text-5xl font-bold text-yellow-400 mb-8">AI Trainer Chatbot</h3>
+      <input id="chatInput" type="text" placeholder="Ask fitness question..." class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+      <button onclick="aiReply()" class="bg-yellow-400 text-black px-8 py-4 rounded-full font-bold">
+        Ask AI
+      </button>
+      <p id="chatReply" class="mt-6 text-lg text-gray-300"></p>
+    </div>
+  </section>
+
+  <!-- Login/Register -->
+  <section class="py-24 px-6 bg-zinc-950">
+    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+      <div class="bg-black border border-yellow-500/20 rounded-3xl p-10">
+        <h3 class="text-3xl font-bold text-yellow-400 mb-6">Login</h3>
+        <input type="email" placeholder="Email" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+        <input type="password" placeholder="Password" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+        <button onclick="alert('Login Successful')" class="w-full bg-yellow-400 text-black py-4 rounded-full font-bold">
+          Login
+        </button>
+      </div>
+
+      <div class="bg-black border border-yellow-500/20 rounded-3xl p-10">
+        <h3 class="text-3xl font-bold text-yellow-400 mb-6">Register</h3>
+        <input type="text" placeholder="Full Name" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+        <input type="email" placeholder="Email" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+        <input type="password" placeholder="Password" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+        <button onclick="alert('Registration Successful')" class="w-full bg-yellow-400 text-black py-4 rounded-full font-bold">
+          Register
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <section class="py-24 px-6 bg-black">
+    <div class="max-w-6xl mx-auto text-center">
+      <h3 class="text-5xl font-bold text-yellow-400 mb-10">Admin Dashboard</h3>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="bg-zinc-950 p-8 rounded-3xl border border-yellow-500/20">
+          <h4 class="text-4xl font-bold text-yellow-400">120+</h4>
+          <p class="text-gray-400 mt-2">Members</p>
+        </div>
+        <div class="bg-zinc-950 p-8 rounded-3xl border border-yellow-500/20">
+          <h4 class="text-4xl font-bold text-yellow-400">45</h4>
+          <p class="text-gray-400 mt-2">Trainers</p>
+        </div>
+        <div class="bg-zinc-950 p-8 rounded-3xl border border-yellow-500/20">
+          <h4 class="text-4xl font-bold text-yellow-400">€25K</h4>
+          <p class="text-gray-400 mt-2">Revenue</p>
+        </div>
+        <div class="bg-zinc-950 p-8 rounded-3xl border border-yellow-500/20">
+          <h4 class="text-4xl font-bold text-yellow-400">98%</h4>
+          <p class="text-gray-400 mt-2">Client Satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Gateway -->
+  <section class="py-24 px-6 bg-zinc-950 text-center">
+    <h3 class="text-5xl font-bold text-yellow-400 mb-10">Secure Payment</h3>
+    <button onclick="paymentGateway()" class="bg-yellow-400 text-black px-10 py-5 rounded-full text-xl font-bold hover:scale-105 duration-300">
+      Pay Membership Fee
+    </button>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 px-6 bg-zinc-950">
+    <div class="max-w-4xl mx-auto text-center">
+      <h3 class="text-5xl font-bold text-yellow-400 mb-10">
+        Contact Us
+      </h3>
+
+      <div class="bg-black border border-yellow-500/20 rounded-3xl p-10">
+        <input type="text" placeholder="Your Name" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+
+        <input type="email" placeholder="Your Email" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none">
+
+        <textarea rows="5" placeholder="Your Message" class="w-full bg-zinc-900 px-5 py-4 rounded-xl mb-5 outline-none"></textarea>
+
+        <button onclick="sendMessage()" class="bg-yellow-400 text-black px-10 py-4 rounded-full font-bold hover:scale-105 duration-300">
+          Send Message
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-yellow-500/20 py-8 text-center text-gray-400">
+    <p>© 2026 LUXEFIT Premium Gym. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').style.display = 'none';
+      }, 2000);
+    });
+
+    function toggleTheme() {
+      const body = document.getElementById('body');
+      body.classList.toggle('bg-white');
+      body.classList.toggle('text-black');
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+
+    function calculateBMI() {
+      const weight = document.getElementById('weight').value;
+      const height = document.getElementById('height').value / 100;
+      const bmi = (weight / (height * height)).toFixed(1);
+      document.getElementById('bmiResult').innerText = 'Your BMI: ' + bmi;
+    }
+
+    function addWorkout() {
+      const input = document.getElementById('workoutInput');
+      const li = document.createElement('li');
+      li.className = 'bg-zinc-900 p-4 rounded-xl';
+      li.innerText = input.value;
+      document.getElementById('workoutList').appendChild(li);
+      input.value = '';
+    }
+
+    function aiReply() {
+      const input = document.getElementById('chatInput').value.toLowerCase();
+      let reply = 'Train consistently and stay hydrated.';
+
+      if(input.includes('muscle')) reply = 'Focus on protein intake and progressive overload.';
+      if(input.includes('fat')) reply = 'Maintain calorie deficit and do cardio regularly.';
+      if(input.includes('diet')) reply = 'Eat balanced meals with high protein.';
+
+      document.getElementById('chatReply').innerText = reply;
+    }
+
+    function paymentGateway() {
+      alert('Demo Payment Gateway Connected Successfully!');
+    }
+    function showMessage(message) {
+      alert(message);
+    }
+
+    function joinNow() {
+      alert('VIP Trial Booked Successfully!');
+    }
+
+    function explorePlans() {
+      document.getElementById('plans').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function virtualTour() {
+      alert('Virtual Tour Started!');
+    }
+
+    function choosePlan(plan) {
+      alert(plan + ' Selected Successfully!');
+    }
+
+    function bookSession(name) {
+      alert('Booking Session with ' + name);
+    }
+
+    function sendMessage() {
+      alert('Message Sent Successfully!');
+    }
+  </script>
+
+</body>
+</html>
